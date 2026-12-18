@@ -1,0 +1,23 @@
+# Argo CD (chart argo/argo-cd 10.18.2, app v3.6.2) for the pull model in cluster gitops-pull.
+# Only components needed for Git -> cluster sync; SSO, notifications, ApplicationSet are off
+# so the resource-overhead measurement covers the core reconcile loop.
+dex:
+  enabled: false
+notifications:
+  enabled: false
+applicationSet:
+  replicas: 0   # chart 10.x has no "enabled" switch for it
+
+configs:
+  params:
+    server.insecure: true            # plain HTTP inside the lab, needed for the Gitea webhook
+  cm:
+    # Polling interval of the pure pull model. Defaults written explicitly so they go into the methodology.
+    timeout.reconciliation: 120s
+    timeout.reconciliation.jitter: 60s
+    exec.enabled: false
+
+server:
+  service:
+    type: NodePort
+    nodePortHttp: 30080              # UI + /api/webhook at http://192.168.201.2:30080

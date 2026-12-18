@@ -1,0 +1,4 @@
+experiment,scenario,rep,delivered_while_ci_down,jenkins_restart_s,delivered_after_ci_up,after_ci_up_ready_s,lost_change
+E6,ci-down,1,False,4.584,False,,True
+E6,ci-down,2,False,4.556,False,,True
+E6,ci-down,3,False,4.617,False,,True

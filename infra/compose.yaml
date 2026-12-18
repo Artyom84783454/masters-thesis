@@ -1,0 +1,85 @@
+# Git server + push-model CI for the gitops-thesis stand.
+# Requires minikube profiles gitops-push and gitops-pull to exist (their docker networks are external here).
+name: gitops-thesis
+
+services:
+  gitea:
+    image: gitea/gitea:28.4.0
+    container_name: gitea
+    restart: unless-stopped
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      GITEA__database__DB_TYPE: sqlite3
+      # Same URL that Argo CD uses: webhook payload URL must match Application.repoURL
+      GITEA__server__ROOT_URL: http://host.minikube.internal:3000/
+      GITEA__server__HTTP_PORT: "3000"
+      GITEA__server__DISABLE_SSH: "true"
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__service__DISABLE_REGISTRATION: "true"
+      GITEA__repository__DEFAULT_BRANCH: main
+      # Allow webhooks to Jenkins (docker network) and Argo CD (minikube network)
+      GITEA__security__ALLOWED_HOST_LIST: private
+      GITEA__log__LEVEL: Warn
+    volumes:
+      - gitea-data:/data
+    ports:
+      - "127.0.0.1:3000:3000"      # browser on the host
+      - "192.168.201.1:3000:3000"  # pods in gitops-pull (host.minikube.internal), not exposed to LAN
+    networks:
+      tools: {}
+      gitops-pull:
+        ipv4_address: 192.168.201.10   # fixed: must never take the minikube node IP .2
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  jenkins:
+    build:
+      context: ./jenkins
+      network: host   # docker build DNS fails behind systemd-resolved on this host
+    image: gitops-thesis/jenkins:2.580.2
+    container_name: jenkins
+    restart: unless-stopped
+    depends_on:
+      gitea:
+        condition: service_healthy
+    environment:
+      CASC_JENKINS_CONFIG: /var/jenkins_conf/casc.yaml
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false -Xmx768m
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - ./jenkins/casc.yaml:/var/jenkins_conf/casc.yaml:ro
+    secrets:
+      - jenkins-admin-password
+      - kubeconfig-push
+    ports:
+      - "127.0.0.1:8081:8080"
+    networks:
+      tools: {}
+      gitops-push:
+        ipv4_address: 192.168.200.10   # fixed: must never take the minikube node IP .2
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8080/login"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  gitea-data:
+  jenkins-home:
+
+networks:
+  tools:
+  gitops-push:
+    external: true
+  gitops-pull:
+    external: true
+
+secrets:
+  jenkins-admin-password:
+    file: ../.secrets/jenkins-admin-password
+  kubeconfig-push:
+    file: ../.secrets/kubeconfig-push

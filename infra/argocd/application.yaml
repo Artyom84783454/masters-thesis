@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: apps-pull
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # Must equal Gitea ROOT_URL form, otherwise webhooks are not matched to this app
+    repoURL: http://host.minikube.internal:3000/thesis/apps-pull.git
+    targetRevision: main
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated:
+      prune: true      # removes apps dropped from Git (push model with kubectl apply does not)
+      selfHeal: true   # reverts manual drift
+    retry:
+      limit: 3
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 1m

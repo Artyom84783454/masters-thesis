@@ -1,0 +1,5 @@
+experiment,variant,n_apps,rep,bad_commit,revert_commit,t0,bad_applied_s,pre_delay_s,react_delay_s,push_s,tool_start_s,tool_end_s,tool_result,tool_build,first_applied_s,all_applied_s,ready_s,timeout,polls
+E4,push,10,1,5f99a3f9d6,5a737a1144,2026-11-19T18:14:15.908,9.883,10.0,10.0,0.171,7.303,8.909,SUCCESS,11,8.753,8.753,10.902,False,21
+E4,push,10,2,d31ffadb3b,f4babda628,2026-11-19T18:14:56.770,9.865,10.0,10.0,0.178,6.443,7.784,SUCCESS,13,7.693,7.693,9.835,False,19
+E4,hybrid,10,1,264e241ebf,155ede2dab,2026-11-19T18:42:35.225,2.364,10.0,10.0,0.176,0.774,0.774,Succeeded,,1.256,1.256,3.394,False,7
+E4,hybrid,10,2,356bf1a30e,450df424c5,2026-11-19T18:43:01.575,2.883,10.0,10.0,0.169,0.424,0.424,Succeeded,,1.242,1.242,3.38,False,7

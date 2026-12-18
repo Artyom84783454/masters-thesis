@@ -1,0 +1,7 @@
+variant,drift,runs,restored_without_trigger,trigger,spec_restored_median_s,spec_restored_p90_s,ready_median_s,ready_max_s
+Pull (Argo CD),delete,2,100%,selfHeal,220.017,275.6266,220.872,290.67
+Pull (Argo CD),image,2,100%,selfHeal,25.3315,39.3671,26.6145,44.3
+Pull (Argo CD),scale,2,100%,selfHeal,0.3575,0.3579,0.3575,0.358
+Push (Jenkins),delete,1,0%,next pipeline run,8.797,8.797,9.954,9.954
+Push (Jenkins),image,1,0%,next pipeline run,9.944,9.944,11.09,11.09
+Push (Jenkins),scale,1,0%,next pipeline run,10.523,10.523,10.523,10.523

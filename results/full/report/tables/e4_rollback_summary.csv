@@ -1,0 +1,4 @@
+variant,runs,rollback_median_s,ci95_lo,ci95_hi,p90_s,max_s,broken_release_applied_median_s
+Гібрид (Argo CD + webhook),10,3.387,2.864,3.407,3.4086,3.414,2.9045
+"Pull (Argo CD, опитування)",10,169.586,111.893,191.376,199.999,221.932,71.39150000000001
+Push (Jenkins),10,9.817499999999999,9.8015,9.8345,9.9462,10.884,9.864999999999998

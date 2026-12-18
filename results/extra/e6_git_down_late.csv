@@ -1,0 +1,4 @@
+experiment,scenario,rep,git_down_before_drift_s,healed_while_git_down,spec_restored_s,ready_s,after_git_up_spec_s,after_git_up_ready_s,argo_status
+E6,git-down-late,1,200.0,False,,,8.314,9.182,Synced/Healthy
+E6,git-down-late,2,200.0,False,,,13.267,13.835,Unknown/Healthy ComparisonError: Failed to load target state: failed to generate manifest for source 1 of 1: rpc error: code = Unknown desc = failed to l
+E6,git-down-late,3,200.0,False,,,31.809,32.96,Unknown/Healthy ComparisonError: Failed to load target state: failed to generate manifest for source 1 of 1: rpc error: code = Unknown desc = failed to l

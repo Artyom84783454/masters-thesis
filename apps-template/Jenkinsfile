@@ -1,0 +1,23 @@
+// Push model: triggered by Gitea webhook, applies the same kustomize tree Argo CD uses.
+// Deliberately minimal (no build/test stages) so only the delivery mechanism is measured.
+pipeline {
+  agent any
+  options {
+    disableConcurrentBuilds()
+    timestamps()
+    buildDiscarder(logRotator(numToKeepStr: '300'))
+  }
+  stages {
+    stage('Deploy') {
+      steps {
+        withCredentials([file(credentialsId: 'kubeconfig-push', variable: 'KUBECONFIG')]) {
+          sh 'kubectl apply -k .'
+        }
+      }
+    }
+  }
+  post {
+    success { echo "Deployed commit ${env.GIT_COMMIT}" }
+    failure { echo 'Deploy failed' }
+  }
+}

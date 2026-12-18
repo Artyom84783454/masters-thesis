@@ -1,0 +1,3 @@
+variant,runs,rollback_median_s,ci95_lo,ci95_hi,p90_s,max_s,broken_release_applied_median_s
+Гібрид (Argo CD + webhook),2,3.387,,,3.3926000000000003,3.394,2.6235
+Push (Jenkins),2,10.368500000000001,,,10.7953,10.902,9.873999999999999

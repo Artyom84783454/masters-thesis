@@ -1,0 +1,4 @@
+experiment,scenario,rep,component_down_s,delivered_while_down,ready_from_push_s,ready_after_restore_s,argo_status
+E6,controller-down,1,60.045,False,75.21,15.165,Synced/Healthy
+E6,controller-down,2,60.278,False,75.446,15.168,Synced/Healthy
+E6,controller-down,3,60.309,False,75.463,15.154,Synced/Healthy

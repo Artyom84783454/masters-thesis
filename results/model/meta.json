@@ -1,0 +1,9 @@
+{
+ "seed": 20261119,
+ "draws_push_seq": 4000,
+ "n_apps": 10,
+ "sources": [
+  "E:\\Work\\gitops-thesis\\results\\full",
+  "E:\\Work\\gitops-thesis\\results\\extra"
+ ]
+}

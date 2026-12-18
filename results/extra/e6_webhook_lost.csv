@@ -1,0 +1,4 @@
+experiment,scenario,rep,component_down_s,delivered_while_down,ready_from_push_s,ready_after_restore_s,argo_status
+E6,webhook-lost,1,15.242,False,150.624,135.382,Synced/Healthy
+E6,webhook-lost,2,15.218,False,132.868,117.649,Synced/Healthy
+E6,webhook-lost,3,15.237,False,212.361,197.124,Synced/Healthy

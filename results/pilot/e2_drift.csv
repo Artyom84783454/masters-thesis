@@ -1,0 +1,10 @@
+experiment,variant,n_apps,drift,rep,namespace,t0,restored_without_trigger,observed_s,trigger,spec_restored_s,ready_s
+E2,push,10,scale,1,app-08,2026-11-19T18:11:48.843,False,20.066,next pipeline run,10.523,10.523
+E2,push,10,image,1,app-09,2026-11-19T18:12:29.542,False,20.067,next pipeline run,9.944,11.09
+E2,push,10,delete,1,app-10,2026-11-19T18:13:10.738,False,20.065,next pipeline run,8.797,9.954
+E2,pull,10,scale,1,app-08,2026-11-19T18:33:01.637,True,,selfHeal,0.358,0.358
+E2,pull,10,scale,2,app-06,2026-11-19T18:33:12.028,True,,selfHeal,0.357,0.357
+E2,pull,10,image,1,app-01,2026-11-19T18:33:22.484,True,,selfHeal,7.787,8.929
+E2,pull,10,image,2,app-05,2026-11-19T18:33:41.449,True,,selfHeal,42.876,44.3
+E2,pull,10,delete,1,app-10,2026-11-19T18:34:35.784,True,,selfHeal,150.505,151.074
+E2,pull,10,delete,2,app-01,2026-11-19T18:37:16.890,True,,selfHeal,289.529,290.67

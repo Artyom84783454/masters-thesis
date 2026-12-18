@@ -1,0 +1,7 @@
+ClusterRoleBinding argocd-application-controller -> ClusterRole argocd-application-controller | argocd-application-controller
+ClusterRoleBinding argocd-server -> ClusterRole argocd-server | argocd-server
+RoleBinding argocd-application-controller -> Role argocd-application-controller | argocd-application-controller
+RoleBinding argocd-applicationset-controller -> Role argocd-applicationset-controller | argocd-applicationset-controller
+RoleBinding argocd-redis-secret-init -> Role argocd-redis-secret-init | argocd-redis-secret-init
+RoleBinding argocd-repo-server -> Role argocd-repo-server | argocd-repo-server
+RoleBinding argocd-server -> Role argocd-server | argocd-server

@@ -1,0 +1,7 @@
+variant,phase,samples,tool_cpu_m_mean,tool_cpu_m_max,tool_mem_mib_mean,tool_mem_mib_max
+Push (Jenkins),e1-push-n1,3,581.7666666666667,1740.5,671.3666666666667,717.1
+Push (Jenkins),e1-push-n10,3,526.6,1575.8000000000002,744.2666666666668,779.1
+Гібрид (Argo CD + webhook),e1-hybrid-n1,1,15.0,15.0,158.0,158.0
+Гібрид (Argo CD + webhook),e1-hybrid-n10,2,23.0,23.0,182.0,182.0
+"Pull (Argo CD, опитування)",e1-poll-n1,31,32.41935483870968,194.0,183.19354838709677,194.0
+"Pull (Argo CD, опитування)",e1-poll-n10,25,25.72,67.0,180.68,214.0
